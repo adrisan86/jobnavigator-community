@@ -1,0 +1,16 @@
+.jn-dossier{box-sizing:border-box;inline-size:100%;max-inline-size:52rem;min-inline-size:0;margin-inline:auto;padding:clamp(.65rem,3vw,2.1rem);color:var(--text);overflow-wrap:anywhere;line-height:1.55}
+.jn-dossier__back,.jn-dossier__offer{display:inline-flex;align-items:center;gap:.45rem;min-block-size:44px;font-weight:650;color:var(--accent);text-decoration:underline;text-underline-offset:.18em}
+.jn-dossier__back{margin-block-end:.65rem}
+.jn-dossier :is(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.jn-dossier article{min-inline-size:0}
+.jn-dossier__header{padding:clamp(1rem,3vw,1.8rem);border:1px solid var(--line);border-radius:var(--radius-card);background:var(--surface)}
+.jn-dossier__eyebrow{margin:0 0 .45rem;font-weight:700;color:var(--text-2);font-size:.875rem}
+.jn-dossier h1{margin:0;line-height:1.17;font-size:clamp(1.45rem,4vw,2.3rem)}
+.jn-dossier__location{margin:.5rem 0 0;color:var(--text-2)}
+.jn-dossier__offer{margin-block-start:.45rem}
+.jn-dossier__sections{display:grid;gap:.65rem;margin-block-start:.75rem}
+.jn-dossier__sections section,.jn-dossier__empty{padding:clamp(.8rem,2vw,1.35rem);border:1px solid var(--line);border-radius:var(--radius-card);background:var(--surface)}
+.jn-dossier__sections h2{margin:0 0 .45rem;font-size:1.02rem;line-height:1.25}
+.jn-dossier__sections p{margin:0;color:var(--text);white-space:pre-wrap}
+.jn-dossier__sections p+p{margin-block-start:.4rem}
+.jn-board__card-actions a.jn-board__dossier-link{display:inline-flex;align-items:center;min-block-size:44px;padding:0 .55rem;border:1px solid var(--line);border-radius:var(--radius-field);font-weight:690}

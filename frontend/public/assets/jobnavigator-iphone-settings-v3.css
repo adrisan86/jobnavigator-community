@@ -1,0 +1,27 @@
+/* Mobile settings: read account identity first; keep every action visible below. */
+@media (max-width: 820px) {
+  .jn-native-shell .jn-settings-header { gap: 6px !important; padding-block: 5px 8px !important; }
+  .jn-native-shell .jn-settings-header > :first-child { min-inline-size: 0; }
+  .jn-native-shell .jn-settings-header > :first-child > span { white-space: normal !important; }
+  .jn-native-shell .jn-settings-header > .v2-fieldwrap { inline-size: 100% !important; min-block-size: 44px; }
+  .jn-native-shell .jn-settings-jump select { min-block-size: 44px; }
+  .jn-native-shell .jn-settings-body [data-sec] { flex-wrap: wrap; column-gap: 8px !important; row-gap: 1px !important; padding-block-start: 16px !important; }
+  .jn-native-shell .jn-settings-body [data-sec] > span { white-space: normal !important; line-height: 1.4 !important; overflow-wrap: anywhere; }
+  .jn-native-shell .jn-settings-body div:has(> [role="table"][aria-label="Accounts"]) > :first-child { align-items: flex-start !important; flex-direction: column; gap: 8px !important; }
+  .jn-native-shell .jn-settings-body div:has(> [role="table"][aria-label="Accounts"]) > :first-child > button { min-block-size: 44px; max-inline-size: 100%; }
+  .jn-native-shell .jn-settings-body [data-account-row] {
+    display: grid !important;
+    grid-template-columns: 28px minmax(0, 1fr) max-content;
+    gap: 6px 8px !important;
+    min-inline-size: 0;
+    padding-block: 10px !important;
+  }
+  .jn-native-shell .jn-settings-body [data-account-row] > :nth-child(1) { grid-column: 1; grid-row: 1; }
+  .jn-native-shell .jn-settings-body [data-account-row] > :nth-child(2) { grid-column: 2 / -1; grid-row: 1; min-inline-size: 0; }
+  .jn-native-shell .jn-settings-body [data-account-row] > :nth-child(3) { grid-column: 2; grid-row: 2; }
+  .jn-native-shell .jn-settings-body [data-account-row] > :nth-child(4) { grid-column: 3; grid-row: 2; }
+  .jn-native-shell .jn-settings-body [data-account-row] > :nth-child(n+5) { grid-column: 1 / -1; min-inline-size: 0; flex-wrap: wrap; }
+  .jn-native-shell .jn-settings-body [data-account-row] > :last-child { justify-content: flex-start !important; }
+  .jn-native-shell .jn-settings-body [data-account-row] :is(button,[role="button"],[role="switch"]) { min-block-size: 44px; max-inline-size: 100%; }
+  .jn-native-shell .jn-settings-body [data-account-row] .v2-acctstats { white-space: normal !important; overflow-wrap: anywhere; }
+}

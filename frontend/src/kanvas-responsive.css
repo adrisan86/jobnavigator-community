@@ -1,0 +1,19 @@
+@media (max-width:1024px) {
+  .jn-settings-header { flex-wrap:wrap; align-items:flex-start!important; padding-inline:.75rem!important; gap:.55rem!important }
+  .jn-settings-header > :first-child { flex-basis:100% }
+  .jn-settings-header > .v2-fieldwrap { inline-size:min(100%,20rem)!important; margin-inline-start:0!important; min-block-size:44px }
+  .jn-settings-layout { flex-direction:column }
+  .jn-settings-nav { display:flex; flex:0 0 auto!important; align-items:center; min-inline-size:0; gap:.35rem; padding:.3rem .6rem!important; border-inline-end:0!important; border-block-end:1px solid var(--line); overflow-x:auto!important; overflow-y:hidden!important }
+  .jn-settings-nav > div { flex:0 0 auto }
+  .jn-settings-nav > div > :not(.v2-anchor) { display:none }
+  .jn-settings-nav .v2-anchor { white-space:nowrap; padding-inline:.65rem!important; min-block-size:44px }
+  .jn-settings-body { padding-inline:.75rem!important }
+  .jn-settings-controls { flex-wrap:wrap!important }
+  .jn-settings-controls > * { max-inline-size:100% }
+  .jn-settings-controls :is(.v2-select-trigger,.v2-fieldwrap,input) { min-block-size:44px }
+  .jn-settings-controls .v2-fieldwrap > input { min-block-size:0 }
+  .jn-settings-controls input { font-size:1rem!important }
+}
+@media (max-width:480px) {
+  .jn-settings-controls > :is(input,.v2-fieldwrap,span:has(> .v2-select-trigger),span:has(> input),span:has(> .v2-fieldwrap)) { flex:1 1 100%!important; inline-size:100% }
+}

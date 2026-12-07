@@ -1,0 +1,53 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: jobnavigator
+      POSTGRES_USER: jobnavigator
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run ./setup.sh first}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jobnavigator"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://jobnavigator:${POSTGRES_PASSWORD:?Run ./setup.sh first}@db:5432/jobnavigator
+      JN_SETTINGS_KEY_FILE: /run/secrets/settings_key
+      JN_ALLOW_UNCONFIGURED_AUTH: "0"
+      JN_DISABLE_SUBSCRIPTION_CLIS: "1"
+      JN_TELEMETRY: "off"
+      JN_SCHEDULER_DISABLED: ${JN_SCHEDULER_DISABLED:-1}
+      JN_SECURE_COOKIES: ${JN_SECURE_COOKIES:-0}
+    secrets:
+      - settings_key
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - backups:/app/backups
+    security_opt:
+      - no-new-privileges:true
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${JN_PORT:-8080}:80"
+    depends_on:
+      - backend
+secrets:
+  settings_key:
+    file: ./.local/settings.key
+volumes:
+  dbdata:
+  backups:

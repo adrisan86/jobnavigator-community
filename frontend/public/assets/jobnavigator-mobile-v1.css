@@ -1,0 +1,54 @@
+/* Mobile geometry only. Keep the existing Kanvas palette, typography and cards. */
+@media (max-width: 820px) {
+  .jn-v2.jn-native-shell {
+    inline-size: 100%;
+    block-size: 100vh;
+    block-size: 100dvh;
+    margin: 0;
+    gap: 5px;
+    padding-inline: max(10px, env(safe-area-inset-left, 0px)) max(10px, env(safe-area-inset-right, 0px));
+    padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
+  }
+  .jn-native-header {
+    min-block-size: 0;
+    padding: 3px 0;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+  .jn-native-header h1 { font-size: clamp(1.35rem, 5.3vw, 1.8rem); min-inline-size: 0; }
+  .jn-native-actions { gap: 4px; flex: none; }
+  .jn-native-actions .jn-kanvas-account { padding: 0 !important; border: 0 !important; }
+  .jn-native-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    overflow: visible;
+    padding: 2px 2px 5px;
+    border-block-end: 1px solid var(--line);
+  }
+  .jn-native-nav a {
+    min-inline-size: 0;
+    min-block-size: 46px;
+    justify-content: center;
+    text-align: center;
+    padding: 3px 2px;
+    white-space: normal;
+    line-height: 1.15;
+  }
+  .jn-native-nav-count { display: none; }
+  .jn-workspace__nav { flex-wrap: wrap; overflow: visible; gap: 4px; }
+  .jn-workspace__nav a { min-inline-size: 0; white-space: normal; }
+  .jn-workspace__nav .jn-workspace__action { margin-inline-start: 0; }
+  .jn-native-main :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { font-size: 16px !important; }
+}
+@media (max-width: 650px) {
+  .jn-native-nav a { flex-direction: column; gap: 2px; font-size: .73rem; }
+  .jn-native-nav a svg { display: block; flex: none; }
+  .jn-native-nav .jn-native-warning { display: none; }
+  .jn-native-summary { gap: 4px; padding: 4px; margin-block: 4px 8px; }
+  .jn-native-summary button { min-block-size: 44px; padding: 3px 5px; }
+  .jn-board__move select { min-inline-size: 0; max-inline-size: 100%; }
+  .jn-board__toolbar > input { inline-size: 100%; }
+  .jn-board__toolbar > select { min-inline-size: 0; }
+  .jn-board__column { scroll-margin-block: 4px; }
+}

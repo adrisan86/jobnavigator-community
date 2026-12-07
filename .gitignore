@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.local/
+**/node_modules/
+**/dist/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+backups/
+*.sqlite*
+*.db
+*.log
+*.pdf

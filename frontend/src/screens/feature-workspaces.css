@@ -1,0 +1,50 @@
+.jn-workspace,
+.jn-workspace__content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.jn-workspace__nav {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+  min-width: 0;
+  margin-bottom: 4px;
+  padding: 3px 4px 5px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+.jn-workspace__nav a {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: .79rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.jn-workspace__nav a[aria-current="page"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+.jn-workspace__nav a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.jn-workspace__nav .jn-workspace__action {
+  margin-inline-start: auto;
+}
+@media (max-width: 650px) {
+  .jn-workspace__nav a { padding-inline: 8px; }
+  .jn-workspace__nav .jn-workspace__action { margin-inline-start: 0; }
+}
