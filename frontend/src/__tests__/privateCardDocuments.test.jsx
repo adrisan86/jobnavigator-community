@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import React from 'react'
+import { MemoryRouter } from 'react-router-dom'
 import { afterEach, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import ApplicationBoard from '../screens/ApplicationBoard'
@@ -16,7 +17,7 @@ async function card(documents){
   const pdf=new Blob(['%PDF-1.4 test fixture'],{type:'application/pdf'})
   api.get.mockImplementation(path=>Promise.resolve({data:path==='/jobs'?{jobs:[]}:
     path==='/persona/board'?{state:{backlog:{row:{company:'Example Co',title:'Integration Engineer',documents}}}}:pdf}))
-  render(<ApplicationBoard rows={[]} loaded={true} companyOf={()=>''} />)
+  render(<MemoryRouter><ApplicationBoard rows={[]} loaded={true} companyOf={()=>''} /></MemoryRouter>)
   await screen.findByText('Integration Engineer')
   fireEvent.click(screen.getByText('Ver detalles'))
 }

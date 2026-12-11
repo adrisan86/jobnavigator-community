@@ -74,7 +74,7 @@ const LOG_STATUSES = [
   { id: 'saved', label: 'Saved', hint: 'Feed only — shortlisted' },
   ...STAGES.filter((s) => s.id !== 'rejected'),
 ]
-const SORTS = [['recent', 'Recent activity'], ['oldest', 'Waiting longest'], ['company', 'Company name']]
+const SORTS = [['recent', 'Actividad reciente'], ['oldest', 'Mayor espera'], ['company', 'Empresa']]
 const isStale = (a) => daysSince(a.updated_at) > 7 && ['applied', 'interview'].includes(a.status)
 
 // where a popover sits; how it looks is `Menu`'s.
@@ -206,9 +206,9 @@ export default function Applications() {
   // Three states, never "0" by accident: NBSP holds the line's box while the one
   // request is in flight, an em dash says the load failed, numbers mean numbers.
   const countLine = !loaded ? NBSP : loadErr ? DASH
-    : `${shown} application${shown === 1 ? '' : 's'} · ${nInterview} interviewing · ${nOffer} offer${nOffer === 1 ? '' : 's'}`
-      + (nStale ? ` · ${nStale} with no reply for 7+ days` : '')
-      + (total > apps.length ? ` · showing ${apps.length}` : '')
+    : `${shown} registrada${shown === 1 ? '' : 's'} · ${nInterview} en entrevista · ${nOffer} oferta${nOffer === 1 ? '' : 's'}`
+      + (nStale ? ` · ${nStale} sin respuesta en 7 días` : '')
+      + (total > apps.length ? ` · se muestran ${apps.length}` : '')
 
   const companyOf = (a) => a.company_canonical || a.company || 'Unknown Company'
   // live companies (≥1 non-rejected application) first, then a rule, then the closed ones
@@ -508,7 +508,7 @@ export default function Applications() {
         <span className="jn-keyboard-hint" style={{ flex: '0 0 auto', fontFamily: 'var(--mono)', fontSize: 10, letterSpacing: '.02em', color: 'var(--muted)', whiteSpace: 'nowrap' }}>⇧ range · {PICK_KEY} pick</span>
 
         <span style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 8 }}>
-          {visible.length !== apps.length && <Helper style={{ whiteSpace: 'nowrap' }}>{visible.length} of {apps.length} shown</Helper>}
+          {visible.length !== apps.length && <Helper style={{ whiteSpace: 'nowrap' }}>{visible.length} de {apps.length}</Helper>}
           <span style={{ position: 'relative', display: 'flex' }} onClick={(e) => e.stopPropagation()}>
             {/* ui: keep — a menu disclosure trigger (muted 12.5 + value + caret), not a link: opens the Sort menu, carries the trigger's own hover */}
             <div onClick={() => setOpenFlt(openFlt === 'sort' ? null : 'sort')} className="v2-hover-accent-text" style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 12.5, color: 'var(--muted)', cursor: 'pointer' }}>

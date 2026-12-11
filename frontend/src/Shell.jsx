@@ -380,7 +380,7 @@ export default function Shell() {
       </nav>
       {__DEMO__ && <Suspense fallback={null}>{React.createElement(getDemoMarker(), { open: true })}</Suspense>}
       <main className="jn-native-main">
-        {needAccount ? null : <Outlet />}
+        {needAccount ? null : <Suspense fallback={<p role="status">Cargando…</p>}><Outlet /></Suspense>}
       </main>
       {versionToasts.toasts.length > 0 && <ToastStack toasts={versionToasts.toasts} onClose={versionToasts.dismiss} />}
     </div>

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import api from '../api'
+import api, { accountChanged } from '../api'
+import { DossierDocuments } from './ApplicationDocuments'
 import { posting } from './applicationBoardState'
 import './application-dossier.css'
 
@@ -43,20 +44,24 @@ export default function ApplicationDossier() {
    if(!itemId.test(id))return
    const ctrl=new AbortController(), options={signal:ctrl.signal}
    const run=async()=>{
-     let row
-     if(type==='pendiente' || type==='guardada'){
-       const { data }=await api.get('/persona/board',options)
-       const meta=own(data?.state?.[type==='pendiente'?'backlog':'jobs'],id)
-       if(type==='pendiente')row=meta
-       else {
-         const { data: job }=await api.get('/jobs/'+encodeURIComponent(id),options)
-         row={...job,...meta,url:job?.link||job?.url}
-       }
-     } else {
-       const {data}=await api.get('/applications',options)
-       row=rows(data).find(x=>String(x.id)===id)
+     const kind=type==='pendiente'?'backlog':type==='guardada'?'jobs':'applications'
+     const [{data:board}, source]=await Promise.all([
+       api.get('/persona/board',options),
+       kind==='jobs'?api.get('/jobs/'+encodeURIComponent(id),options):
+         kind==='applications'?api.get('/applications',{...options,params:{limit:2000}}):null,
+     ])
+     if(ctrl.signal.aborted || accountChanged())return
+     if(!board?.state || !Number.isInteger(board.revision))throw Error('Missing board revision')
+     const meta=own(board.state[kind],id)
+     let row=meta
+     if(kind==='jobs'){
+       const job=source.data
+       row={...job,...meta,url:job?.link||job?.url}
+     }else if(kind==='applications'){
+       const app=rows(source.data).find(x=>String(x.id)===id)
+       row=app
      }
-     if(!ctrl.signal.aborted)setResult({key,row})
+     setResult({key,row,kind,board})
    }
    run().catch(error=>{
      if(!ctrl.signal.aborted)setResult({key,error:error?.response?.status===404?'missing':'error'})
@@ -77,6 +82,8 @@ export default function ApplicationDossier() {
       {row.location&&<p className="jn-dossier__location">{l.location}: {row.location}</p>}
       {posting(row.url)&&<a className="jn-dossier__offer" href={posting(row.url)} target="_blank" rel="noopener noreferrer">{l.offer} <span aria-hidden="true">↗</span></a>}
      </header>
+     <DossierDocuments key={key} row={row} kind={entry.kind} id={id} board={entry.board} lang={lang}
+       onReload={()=>{setResult(null);setAttempt(v=>v+1)}} />
      {sections.length?<div className="jn-dossier__sections">{sections.map((s,i)=><section key={i}>
       {s.title&&<h2>{s.title}</h2>}
       {s.lines.map((line,j)=><p key={j}>{line}</p>)}

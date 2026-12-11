@@ -1,54 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react'
-import api, { accountChanged } from '../api'
+import api from '../api'
 import { Link } from 'react-router-dom'
 import { dossierUrl, ordinaryNotes } from './ApplicationDossier'
 import { isArchived, meta, moved, posting, restoreStage, boardWithSaved, markedWaiting, stages } from './applicationBoardState'
+import { CardDocuments, matchesDocuments } from './ApplicationDocuments'
 import './application-board.css'
-const DOC_ID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i
-const DOCUMENTS=[
- {field:'resume_id', route:'resumes', label:{es:'CV específico',en:'Tailored CV'}, filename:'CV.pdf'},
- {field:'cover_letter_id', route:'cover-letters', label:{es:'Carta de presentación',en:'Cover letter'}, filename:'Cover_Letter.pdf'},
-]
-function CardDocuments({ row, lang }){
- const [active,setActive]=useState(false),[error,setError]=useState('')
- const es=lang==='es', docs=row.documents
- const available=DOCUMENTS.filter(d=>typeof docs?.[d.field]==='string'&&DOC_ID.test(docs[d.field]))
- async function retrieve(d,download){
-  if(active||accountChanged())return
-  // Open synchronously to avoid popup blockers; never give the PDF window an opener.
-  const preview=download?null:window.open('about:blank','_blank')
-  if(!download&&!preview){setError(es?'El navegador bloqueó la vista previa. Prueba Descargar.':'The preview was blocked. Try Download.');return}
-  if(preview)preview.opener=null
-  setActive(true);setError('')
-  let href
-  try{
-   const response=await api.get('/'+d.route+'/'+docs[d.field]+'/pdf',{responseType:'blob',timeout:30000})
-   if(accountChanged()||!(response.data instanceof Blob)||response.data.type.toLowerCase()!=='application/pdf')throw new Error('invalid_pdf')
-   href=URL.createObjectURL(response.data)
-   if(preview){if(!preview.closed)preview.location.replace(href)}
-   else{
-    const a=document.createElement('a');a.href=href
-    const safe=String(row.company||'').trim().replace(/[^\p{L}\p{N}]+/gu,'_').slice(0,60)
-    a.download=[safe,d.filename].filter(Boolean).join('_');document.body.appendChild(a);a.click();a.remove()
-   }
-  }catch{
-   if(preview&&!preview.closed)preview.close()
-   setError(es?'No se pudo abrir el PDF. Vuelve a intentarlo.':'Could not open the PDF. Try again.')
-  }finally{
-   if(href){const url=href;window.setTimeout(()=>URL.revokeObjectURL(url),120000)}
-   setActive(false)
-  }
- }
- if(!available.length)return null
- return <section aria-label={es?'Documentos de la candidatura':'Application documents'}>
-  {available.map(d=><div key={d.field} className="jn-board__card-actions">
-   <strong>{d.label[lang]}</strong>
-   <button type="button" disabled={active} onClick={()=>void retrieve(d,false)} aria-label={(es?'Abrir ':'Open ')+d.label[lang]}>{es?'Abrir PDF':'Open PDF'}</button>
-   <button type="button" disabled={active} onClick={()=>void retrieve(d,true)} aria-label={(es?'Descargar ':'Download ')+d.label[lang]}>{es?'Descargar':'Download'}</button>
-  </div>)}
-  <span role="status">{active?(es?'Preparando PDF…':'Preparing PDF…'):error}</span>
- </section>
-}
+
 const LANG='jobnavigator_board_language'
 const copy={
  es:{all:'Todas',pending:'Pendientes',waiting:'En espera',setWait:'Marcar en espera',clearWait:'Quitar de espera',jump:'Ir a etapa',savedJob:'Guardada · no enviada',details:'Ver detalles',full:'Abrir ficha completa',log:'Registrar envío',more:'Cargar más guardadas',jobsError:'No se pudieron cargar las ofertas guardadas.',date:'Fecha',source:'Origen',salary:'Salario publicado',next:'Próximo paso',notes:'Notas',cv:'CV utilizado',interviews:'Entrevistas',reply:'Última respuesta',st:['Pendientes','Enviadas','Primera reunión','Primera entrevista','Segunda entrevista','Rechazadas','Canceladas'],board:'Tablero',archive:'Archivo',lang:'Idioma',add:'Añadir a pendientes',title:'Puesto',company:'Empresa',url:'Enlace (opcional)',save:'Guardar',close:'Cancelar',restore:'Recuperar',empty:'Sin candidaturas',loading:'Cargando…',error:'No se pudo verificar el cambio. Recarga antes de reintentar.',readError:'No se pudo cargar el tablero.',retry:'Recargar',saved:'Guardado.',invalid:'Introduce puesto, empresa y un enlace HTTP(S) válido si añades uno.',move:'Mover',open:'Ver oferta',offer:'Oferta registrada',hint:'Arrastra las tarjetas o usa el menú. Moverlas no envía candidaturas.'},
@@ -79,6 +36,7 @@ function Deadline({value,lang,now}){
 export default function ApplicationBoard({orderByStars=false,rows,allRows=rows,query='',companies=[],companyOf,loaded,error,onRetry,onOpen,onOpenJob,onLog,busy}) {
  const [lang,setLang]=useState(initialLang), [data,setData]=useState(null), [draft,setDraft]=useState(null)
  const [more,setMore]=useState(false)
+ const [documentFilter,setDocumentFilter]=useState('all')
  const [starFilter,setStarFilter]=useState('all')
  const [archive,setArchive]=useState(false), [feedback,setFeedback]=useState(''), [pending,setPending]=useState(false)
  const [now,setNow]=useState(Date.now), [drop,setDrop]=useState(null)
@@ -124,7 +82,7 @@ export default function ApplicationBoard({orderByStars=false,rows,allRows=rows,q
  const company=r=>r.kind==='applications'?companyOf(r):r.company
  const all=boardWithSaved(allRows,rows,savedJobs,data).filter(r=>r.kind==='applications'||((!companies.length||companies.includes(r.company))&&[r.title,r.company,r.location].filter(Boolean).join(' ').toLowerCase().includes(query.trim().toLowerCase())))
  const rating=r=>Number.isInteger(r.fit_stars)&&r.fit_stars>=1&&r.fit_stars<=5?r.fit_stars:0
- const filtered=starFilter==='all'?all:all.filter(r=>rating(r)===Number(starFilter))
+ const filtered=all.filter(r=>(starFilter==='all'||rating(r)===Number(starFilter))&&matchesDocuments(r.documents,documentFilter))
  if(orderByStars)filtered.sort((a,b)=>rating(b)-rating(a))
  const old=filtered.filter(r=>isArchived(r,now)), live=filtered.filter(r=>!isArchived(r,now))
  const waiting=r=>!!r.waiting_since&&!['rejected','cancelled'].includes(r.stage)
@@ -161,13 +119,27 @@ export default function ApplicationBoard({orderByStars=false,rows,allRows=rows,q
    </div></details>
   </li>)}</ul>:<p className="jn-board__empty">{l.empty}</p>
  return <div className="jn-board" lang={lang} aria-busy={pending}>
-  <div className="jn-board-options-bar"><button type="button" aria-expanded={more} aria-controls="jn-board-options" onClick={()=>setMore(x=>!x)}>{lang==='es'?'Opciones del tablero':'Board options'} <span aria-hidden="true">{more?'▴':'▾'}</span></button></div>
+  <div className="jn-board-options-bar">
+   <button type="button" aria-expanded={more} aria-controls="jn-board-options" onClick={()=>setMore(x=>!x)}>
+    {lang==='es'?'Filtros y opciones':'Filters and options'} <span aria-hidden="true">{more?'▴':'▾'}</span>
+   </button>
+   {(archive||triage!=='all'||starFilter!=='all'||documentFilter!=='all')&&<button type="button"
+    onClick={()=>{setArchive(false);setTriage('all');setStarFilter('all');setDocumentFilter('all')}}>
+    {lang==='es'?'Quitar filtros del tablero':'Reset board filters'}
+   </button>}
+  </div>
   <div className="jn-board__toolbar jn-board-options" id="jn-board-options" data-expanded={more}>
    <select aria-label={l.lang} value={lang} onChange={e=>{setLang(e.target.value);try{localStorage.setItem(LANG,e.target.value)}catch{}}}><option value="es">Español</option><option value="en">English</option></select>
    <select aria-label={lang==='es'?'Filtrar por estrellas':'Filter by stars'} value={starFilter} onChange={e=>setStarFilter(e.target.value)}>
     <option value="all">{lang==='es'?'Estrellas: todas':'Stars: all'}</option>
     {[5,4,3,2,1].map(n=><option key={n} value={n}>{n} {lang==='es'?(n===1?'estrella':'estrellas'):(n===1?'star':'stars')}</option>)}
     <option value="0">{lang==='es'?'Sin valorar':'Not rated'}</option>
+   </select>
+   <select aria-label={lang==='es'?'Filtrar por documentos':'Filter by documents'} value={documentFilter} onChange={e=>setDocumentFilter(e.target.value)}>
+    <option value="all">{lang==='es'?'Documentos: todos':'Documents: all'}</option>
+    <option value="noCV">{lang==='es'?'Sin CV vinculado':'No linked CV'}</option>
+    <option value="noLetter">{lang==='es'?'Sin carta vinculada':'No linked cover letter'}</option>
+    <option value="both">{lang==='es'?'CV y carta vinculados':'CV and cover letter linked'}</option>
    </select>
    <button type="button" aria-pressed={!archive} onClick={()=>{setArchive(false);setTriage('all')}}>{l.board}</button>
    <button type="button" aria-pressed={archive} onClick={()=>setArchive(true)}>{l.archive} ({old.length})</button>
