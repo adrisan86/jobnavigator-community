@@ -1,4 +1,4 @@
-.jn-board-mainmenu,.jn-board-options-bar,#jn-board-top-filters:empty{display:none}
+.jn-board-mainmenu,#jn-board-top-filters:empty{display:none}
 .jn-fit-head{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:6px}
 .jn-fit-head .jn-native-code{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .jn-fit-stars{margin-inline-start:auto;flex:none;color:#d89e00;letter-spacing:.065em;white-space:nowrap;font-size:1.04rem;line-height:1.1}
@@ -12,9 +12,6 @@
  #jn-board-top-filters .jn-applications-filters{padding:0 10px!important}
  #jn-board-top-filters .jn-keyboard-hint,.jn-board .jn-board__hint{display:none}
  .jn-native-shell:has(.jn-board) .jn-applications-header{padding-block:3px 7px!important}
- .jn-board-options-bar{display:flex;padding-block:2px 5px}
- .jn-board-options-bar button{min-height:32px}
- .jn-board-options[data-expanded=false]{display:none}
 }
 .jn-native-header .jn-board-desktop-title{display:none}
 @media(min-width:1050px) and (hover:hover) and (pointer:fine){
@@ -27,4 +24,13 @@
  #jn-board-top-filters{grid-area:filters}
  #jn-board-top-filters .jn-applications-filters{padding:0!important;border:0!important;box-shadow:none!important}
  .jn-native-shell:has(.jn-board) .jn-applications-header>div:first-child>:first-child{display:none}
+}
+
+.jn-board-options-bar{display:flex;flex-wrap:wrap;gap:.45rem;padding-block:3px 6px}
+.jn-board-options-bar button{min-block-size:44px;padding:.3rem .6rem;color:var(--accent);border-radius:var(--radius-field);font-weight:650}
+.jn-board-options-bar button:first-child{background:var(--accent-soft)}
+.jn-board-options[data-expanded=false]{display:none}
+@media(max-width:650px){
+ .jn-board .jn-native-summary{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(5.4rem,1fr);overflow-x:auto}
+ .jn-board .jn-board__hint{display:none}
 }

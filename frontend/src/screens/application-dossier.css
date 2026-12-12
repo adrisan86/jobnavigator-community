@@ -14,3 +14,27 @@
 .jn-dossier__sections p{margin:0;color:var(--text);white-space:pre-wrap}
 .jn-dossier__sections p+p{margin-block-start:.4rem}
 .jn-board__card-actions a.jn-board__dossier-link{display:inline-flex;align-items:center;min-block-size:44px;padding:0 .55rem;border:1px solid var(--line);border-radius:var(--radius-field);font-weight:690}
+
+/* The native shell fixes the viewport height. Let long dossiers scroll inside it. */
+.jn-dossier{min-block-size:0;overflow-y:auto}
+.jn-documents{margin-block-start:.75rem;padding:clamp(.8rem,2vw,1.35rem);border:1px solid var(--line);border-radius:var(--radius-card);background:var(--surface)}
+.jn-documents h2{margin:0 0 .65rem;font-size:1.04rem}
+.jn-documents p{margin:.5rem 0;color:var(--text-2);font-size:.92rem}
+.jn-documents [role=alert]{color:var(--bad)}
+.jn-documents p[role=status]{color:var(--good)}
+.jn-documents :is(button,select){max-inline-size:100%;min-block-size:44px;padding:.45rem .7rem;border:1px solid var(--line);border-radius:var(--radius-field);background:var(--surface-2);color:var(--text);font:inherit;cursor:pointer}
+.jn-documents button:disabled{opacity:.6;cursor:default}
+.jn-documents select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.jn-documents__fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.9rem;margin-block:1rem}
+.jn-documents__fields label{display:grid;gap:.35rem;grid-template-columns:minmax(0,1fr);font-weight:650}
+.jn-documents__fields select{inline-size:100%;font-size:1rem;font-weight:400;text-overflow:ellipsis}
+.jn-documents__fields a{display:inline-flex;align-items:center;min-block-size:44px;color:var(--accent);font-size:.85rem;text-decoration:underline;text-underline-offset:.18em}
+.jn-documents__actions{display:flex;flex-wrap:wrap;gap:.55rem}
+.jn-documents button[type=submit]{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+.jn-documents .jn-board__card-actions strong{margin-inline-end:auto}
+.jn-documents .jn-board__card-actions{margin-block-end:.6rem}
+
+@media(max-width:540px){
+ .jn-documents .jn-board__card-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}
+ .jn-documents .jn-board__card-actions strong{grid-column:1 / -1}
+}

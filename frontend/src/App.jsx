@@ -8,23 +8,26 @@ import WelcomeModal from './WelcomeModal'
 import { TelemetryAsk } from './TelemetryChoice'
 import NewUiModal from './NewUiModal'
 import Shell from './Shell'
-import JobFeed from './screens/JobFeed'
-import Resumes from './screens/Resumes'
-import ResumeEditor from './screens/ResumeEditor'
-import Companies from './screens/Companies'
-import Searches from './screens/Searches'
 import Applications from './screens/Applications'
 import ApplicationDossier from './screens/ApplicationDossier'
-import CoverLetters from './screens/CoverLetters'
-import CoverLetterEditor from './screens/CoverLetterEditor'
-import Settings from './screens/Settings'
-import Persona from './screens/Persona'
-import Stats from './screens/Stats'
 import api from './api'
 import { TitleSync } from './useTitle'
 import { alreadyWelcomed, newUiPending, markWelcomed, markNewUiSeen } from './onboarding'
 import { ROUTER_BASENAME } from './demoHooks'
 import FeatureWorkspace from './screens/FeatureWorkspace'
+
+// The board is the landing page. Load editors, scraper tools and charts only
+// when their routes are visited, keeping the shell and board interactive.
+const JobFeed = lazy(() => import('./screens/JobFeed'))
+const Resumes = lazy(() => import('./screens/Resumes'))
+const ResumeEditor = lazy(() => import('./screens/ResumeEditor'))
+const Companies = lazy(() => import('./screens/Companies'))
+const Searches = lazy(() => import('./screens/Searches'))
+const CoverLetters = lazy(() => import('./screens/CoverLetters'))
+const CoverLetterEditor = lazy(() => import('./screens/CoverLetterEditor'))
+const Settings = lazy(() => import('./screens/Settings'))
+const Persona = lazy(() => import('./screens/Persona'))
+const Stats = lazy(() => import('./screens/Stats'))
 
 // design-base/ (lab pages) is git-ignored and may not exist on a clone.
 // import.meta.glob yields an empty map when it matches nothing, so an absent folder costs the two routes rather than breaking the build.
